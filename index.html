@@ -249,6 +249,81 @@ button.hero-layer:focus-visible{outline-offset:8px;z-index:9}
 .hero-layer .paper-edge{clip-path:polygon(.3% .4%,9% 0,17% .3%,26% 0,36% .2%,48% 0,59% .3%,70% 0,80% .3%,91% 0,99.6% .4%,100% 12%,99.7% 26%,100% 41%,99.8% 57%,100% 73%,99.7% 87%,99.6% 99.7%,87% 100%,74% 99.7%,62% 100%,50% 99.8%,37% 100%,24% 99.7%,12% 100%,.4% 99.6%,0 86%,.3% 70%,0 55%,.2% 40%,0 25%)}
 .hero::before{opacity:.7;filter:blur(10px)}
 .side a{width:clamp(25px,1.75vw,35px);height:clamp(26px,1.65vw,33px)}
+/* Shared exhibition identity: warm darkness, archival mounts, restrained brass. */
+:root{--ink:#0c0e10;--slate:#191815;--well:#111211;--paper:#e9dfc8;--chalk:#f3ecdb;--muted:#c8bfad;--line:#c5a05930;--display:ExhibitionSerif,Georgia,serif;--body:'Segoe UI',Arial,sans-serif;--mono:'Courier New',monospace}
+body{background:var(--ink)}
+.mast{background:#0c0e10f2;border-bottom-color:#c5a05930}
+.brand strong{font-weight:400;font-size:1.55rem}
+.section,.hall-section,.archive-section,.media-section,.foot{position:relative;isolation:isolate;color:var(--chalk);color-scheme:dark;border-top:0;background:radial-gradient(ellipse at 83% 30%,#71563218,transparent 58%),#0c0e10;padding-block:clamp(4rem,7vw,7.5rem)}
+.section::before{content:'';position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#c5a05955,transparent);pointer-events:none}
+.section::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:radial-gradient(1px 1px at 15% 23%,#d1ab70 90%,transparent),radial-gradient(1px 1px at 73% 57%,#d1ab70 90%,transparent);background-size:193px 211px,271px 163px;mask-image:radial-gradient(ellipse at 75% 25%,#000,transparent 70%)}
+.section>.wrap{width:min(76%,1540px);padding-inline:0}
+.section-head{grid-template-columns:1fr;margin-bottom:clamp(1.7rem,3vw,3rem)}
+.section h2{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,5.6vw,6.6rem);letter-spacing:-.035em;line-height:.98;color:var(--chalk)}
+.section h3{font-weight:400;font-size:clamp(2rem,3.2vw,3.4rem);line-height:1.08}
+.section-head .index,.archive-section .index{color:var(--brass)}
+.section-head p,.archive-section .section-head p{color:var(--muted)}
+.timeline-controls{border-color:var(--line);gap:.3rem;padding-block:.4rem}
+.timeline-controls button{border:0;padding:1rem .65rem;transition:background .22s,color .22s,box-shadow .22s}
+.timeline-controls button[aria-selected=true]{background:#c5a0591a;color:#f4dfb2;box-shadow:0 -2px var(--brass) inset}
+.time-panel{gap:clamp(1.8rem,4vw,4rem);padding-block:2.5rem;border:0}
+.time-panel p,.hall-text p,.person p,.exhibit-copy p{color:var(--muted);line-height:1.75}
+.archive-photo .photo-open{padding:clamp(6px,.65vw,11px);background:linear-gradient(125deg,#dfcba6,#a58a61 75%,#d6c39d);border:1px solid #d5bd9666;border-radius:2px;box-shadow:0 12px 30px #0006;transition:box-shadow .25s,transform .25s}
+.archive-photo .photo-open:hover{transform:translateY(-3px);box-shadow:0 18px 34px #0008}
+.archive-photo .photo-open img{background:#201d17}
+.archive-photo figcaption,.archive-section .archive-photo figcaption{color:#c3b69e;line-height:1.5;padding-top:.85rem}
+.time-photo,.hall-photo{padding:0}
+.hall-photo{margin:clamp(1.2rem,2.4vw,2.2rem)}
+.map-shell,.hall-panel,.person,.exhibit{background:linear-gradient(125deg,#c5a05908,transparent 65%),#151512;border:1px solid #c5a05929;box-shadow:0 18px 50px #0003}
+.map-stage{background:#171914}
+.map-aside,.diorama-side{background:#151512;border-color:var(--line)}
+.map-aside h3,.diorama-side h3{font-size:2.1rem}
+.map-coords{background:#151512eb}
+.tabs{gap:.65rem;margin-block:2rem 1.4rem}
+.tabs button,.map-list button,.artefacts button,.bio-button,.outline{background:#141410;border-color:#c5a05945;color:var(--paper);transition:background .22s,border-color .22s,color .22s}
+.tabs button:hover,.map-list button:hover,.artefacts button:hover,.bio-button:hover,.outline:hover{background:#c5a05918;border-color:#c5a05999}
+.tabs button[aria-selected=true],.artefacts button[aria-pressed=true]{background:#e4d3ae;color:#211b12;border-color:#e4d3ae}
+.tech-note,.tuner-text{background:#0f100e;border-color:var(--line)}
+.people{gap:1.6rem}
+.person{padding:clamp(1rem,2vw,1.8rem);gap:1.4rem}
+.person h3{font-size:2rem}
+.person .index{font-size:.66rem;letter-spacing:.1em}
+.person-heading{gap:.65rem}
+.bio-button{font-size:.78rem}
+.archive-grid{gap:clamp(1rem,2vw,1.8rem);align-items:stretch}
+.archive-card{padding:.8rem;background:linear-gradient(125deg,#f0e5cc,#d6c4a0);border:1px solid #d5bd96;color:#2a2117;box-shadow:0 12px 28px #0005;transition:transform .25s,box-shadow .25s,border-color .25s}
+.archive-card:hover{transform:translateY(-5px);border-color:#f6dfa9;box-shadow:0 20px 36px #0008}
+.archive-card strong{font-family:var(--display);font-weight:400;font-size:1.65rem;line-height:1.1}
+.archive-card small{color:#54422c}
+.archive-card span{color:#714725}
+.archive-card>img{background:#d6c4a0}
+.diary-records{padding-top:2rem;border-top:1px solid var(--line)}
+.diary-grid article{background:#171611;color:var(--paper);border-color:var(--line);box-shadow:0 12px 30px #0003}
+.diary-grid p,.diary-grid blockquote{color:var(--muted)}
+.diary-grid .source{color:#d8b777}
+.photo-archive{padding-top:1rem}
+.media-stack{gap:2.2rem}
+.exhibit-visual{background:radial-gradient(ellipse at 50% 30%,#8d6a2c20,transparent 70%),#10110f;padding:clamp(1.2rem,3vw,2.5rem)}
+.exhibit-copy{padding:clamp(1.3rem,3vw,2.8rem)}
+.poster-photo{margin-top:0}
+.film{border-color:#b3955c66;background:#0a0b09;box-shadow:0 12px 32px #0007}
+.tuner-text{padding:1.3rem;border-left:2px solid #b3955c}
+.tuner-text blockquote{font-family:var(--display);font-size:1.6rem;line-height:1.3;color:#eddfc0}
+.passport{background:#1b1913;border:1px solid #c5a05940;border-top:2px solid var(--brass);padding:1.5rem}
+.bibliography li{padding-block:1rem;border-color:var(--line)}
+.bibliography a{color:#cfc4af;text-decoration-color:#c5a05955;line-height:1.6}
+.bibliography a:hover{color:#f3e5c7}
+dialog{background:linear-gradient(125deg,#eee4cf,#d9c8a9);border-color:#b69b6b;box-shadow:0 25px 100px #0009}
+.dialog-bar{background:#dfcfaf;border-color:#a98c5d66}
+.dialog-bar strong{font-family:var(--display);font-weight:400;font-size:1.75rem;line-height:1.1}
+.dialog-bar button{background:transparent;border-color:#8f754f}
+.photo-detail{background:#11120f}
+.scan-notes{color:#33291b}
+@media(max-width:1100px){.section>.wrap{width:88%}.person{gap:1rem}.people{gap:1rem}.person h3{font-size:1.8rem}}
+@media(max-width:760px){.section>.wrap{width:100%;padding-inline:24px}.section h2{font-size:clamp(3rem,9vw,4.5rem)}.section h3{font-size:2.2rem}.section::before{left:24px;right:24px}.people{grid-template-columns:1fr}.person h3{font-size:2rem}.time-panel{gap:1.5rem}.archive-grid{gap:1rem}.archive-card strong{font-size:1.5rem}.timeline-controls button{padding:.8rem .35rem}.exhibit-copy{padding:1.3rem}.hall-photo{margin:1.25rem}.dialog-bar strong{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.archive-photo .photo-open,.archive-card{transition:none}.archive-photo .photo-open:hover,.archive-card:hover{transform:none}}
+
+.diary-grid article{padding:1.25rem}.diary-grid h4{font-weight:400;font-size:1.7rem}.map-toolbar button,.diorama-controls button,.diorama-modes button,.diorama-points button,.diorama-detail{background:#151512}.map-viewport{background:radial-gradient(ellipse at 50% 42%,#35372e,#161914 76%)}
 </style>
 <!-- Embedded font license: Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 
