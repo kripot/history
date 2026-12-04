@@ -538,7 +538,8 @@ const wakeRadio=surface($('#radio-dial'),(ctx,w,h,now)=>{
 
 const filmVideo=$('#film-video');
 filmVideo.poster=archivalPhotos.filmPoster.src;
-$('#film-links').innerHTML=sourceLink('filmHomefront','Источник: Росархив / РГАКФД ↗');
+$('#film-links').innerHTML=sourceLink('filmHomefront', 'Источник: Росархив / РГАКФД') +
+  '<br>' + sourceLink('filmMosfilm', 'О фильме на сайте «Мосфильма»');
 filmVideo.addEventListener('error',()=>{
   $('#film-status').textContent='Не удалось открыть видео. Архивная публикация доступна по ссылке на источник.';
 });
