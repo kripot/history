@@ -69,7 +69,15 @@ function escapeHTML(value) {
   span.textContent = value;
   return span.innerHTML;
 }
-$('#project-meta').innerHTML = [['Авторы',PROJECT_META.author],['Группа',PROJECT_META.group],['Научный руководитель',PROJECT_META.supervisor]].filter(([,value])=>value.trim()).map(([name,value]) => `<dt>${name}</dt><dd>${escapeHTML(value)}</dd>`).join('');
+const projectFields = [
+  ['Авторы', PROJECT_META.author],
+  ['Группа', PROJECT_META.group],
+  ['Научный руководитель', PROJECT_META.supervisor]
+];
+$('#project-meta').innerHTML = projectFields
+  .filter(([, value]) => value.trim())
+  .map(([name, value]) => `<dt>${name}</dt><dd>${escapeHTML(value)}</dd>`)
+  .join('');
 function updateNavigation() {
   const sections = $$('main > [id]');
   const active = [...sections].reverse().find(section => section.getBoundingClientRect().top <= innerHeight * .42) || sections[0];
@@ -132,13 +140,10 @@ function stroke(ctx, points, color, width = 1) {
   ctx.stroke();
 }
 
-
 function sourceLink(key,label='Об источнике') {
  if(!REFERENCES[key]) return '';
  return '<button type="button" class="source source-button" data-source="'+escapeHTML(key)+'" aria-haspopup="dialog">'+escapeHTML(label.replace(' ↗',''))+'</button>';
 }
-
-
 
 function photoImage(photo, loading) {
   return '<img src="'+photo.src+'" width="'+photo.width+'" height="'+photo.height+'" alt="'+escapeHTML(photo.title)+'" loading="'+loading+'" decoding="async">';
@@ -215,11 +220,18 @@ installTabs($('#timeline-tabs'),$('#timeline-panel'),timeline,item=>{
   panel.classList.toggle('has-photo',Boolean(item.photo));
   panel.innerHTML=photoFigure(item.photo,'time-photo')+'<div><span class="index">'+item.date+'</span><h3>'+item.title+'</h3><p>'+item.body+'</p>'+sourceLink(item.ref)+(item.ref==='evac'?' '+sourceLink('diaries','Источник дневникового эпизода'):'')+'</div>';
 });
-function readingFold(title,html){return '<details class="reading-fold"><summary>'+escapeHTML(title)+'</summary><div class="reading-body">'+html+'</div></details>';}
-function hallReading(item){
- const d=hallReadings[item.tab];if(!d)return '';
- const content=d.parts.map(([title,text,ref])=>'<h4>'+escapeHTML(title)+'</h4><p>'+escapeHTML(text)+'</p>'+sourceLink(ref)).join('')+(d.photo?photoFigure(d.photo):'');
- return readingFold(d.title,content);
+function readingFold(title, html) {
+  return `<details class="reading-fold"><summary>${escapeHTML(title)}</summary><div class="reading-body">${html}</div></details>`;
+}
+function hallReading(item) {
+  const reading = hallReadings[item.tab];
+  if (!reading) return '';
+
+  const paragraphs = reading.parts.map(([title, text, ref]) =>
+    `<h4>${escapeHTML(title)}</h4><p>${escapeHTML(text)}</p>${sourceLink(ref)}`
+  ).join('');
+  const photo = reading.photo ? photoFigure(reading.photo) : '';
+  return readingFold(reading.title, paragraphs + photo);
 }
 function renderHall(item) {
   const section=$('#hall-panel');
@@ -258,7 +270,6 @@ function drawBibliography(){
  $('#bibliography').innerHTML=Object.entries(REFERENCES).filter(([,r])=>{const url=r[1].replace(/\/$/,'');if(seen.has(url))return false;seen.add(url);return true;}).map(([key,[label]])=>'<li>'+escapeHTML(label)+' '+sourceLink(key)+'</li>').join('');
  $('#photo-bibliography').innerHTML='<details><summary>Фотографии и документы — сведения о происхождении</summary><ol class="bibliography">'+Object.entries(archivalPhotos).map(([key,p])=>'<li>'+escapeHTML(p.title)+'. '+escapeHTML(p.provenance||p.credit)+' <button type="button" class="source source-button" data-photo-source="'+key+'" aria-haspopup="dialog">Подробнее</button></li>').join('')+'</ol></details>';
 }
-drawBibliography();
 const lightbox=$('#lightbox');
 let openedBy=null;
 function openExhibit(title,html,trigger) {
@@ -534,7 +545,6 @@ filmVideo.addEventListener('error',()=>{
 filmVideo.addEventListener('loadedmetadata',()=>{$('#film-status').textContent='';});
 document.addEventListener('visibilitychange',()=>{if(document.hidden) filmVideo.pause();});
 new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) filmVideo.pause();}).observe(filmVideo);
-
 
 const detailTransitions=new WeakMap();
 document.addEventListener('click',event=>{
